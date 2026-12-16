@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#176b45">
+<meta name="theme-color" content="#1565C0">
+<link rel="manifest" href="./manifest.json">
 <title>Poultry Egg Calculator</title>
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17251e;background:#f3f7f4}
@@ -95,6 +96,13 @@ hens.addEventListener('input',calculate); rate.addEventListener('input',calculat
 document.getElementById('clear').addEventListener('click',()=>{hens.value='';rate.value='';calculate();hens.focus();});
 document.getElementById('reset').addEventListener('click',()=>{hens.value='1000';rate.value='90';calculate();});
 calculate();
+</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
 </script>
 </body>
 </html>
